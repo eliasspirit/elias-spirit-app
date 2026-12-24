@@ -148,11 +148,13 @@ a.lang .tag{font-size:12px;font-weight:400;color:#a99d86;letter-spacing:.12em}
       if(matchMedia('(prefers-reduced-motion: reduce)').matches||!document.startViewTransition&&0){} 
       going=true; ev.preventDefault();
       if(matchMedia('(prefers-reduced-motion: reduce)').matches){location.href=href;return;}
-      veil.classList.add('on'); thud();
+      veil.classList.add('on');
+      var w=document.querySelector('.wrap'); if(w) w.style.visibility='hidden';
+      thud();
       setTimeout(function(){veil.classList.add('fadeout');},1550);
       setTimeout(function(){location.href=href;},1900);
     });
   });
-  addEventListener('pageshow',function(){going=false;veil.classList.remove('on','fadeout');});
+  addEventListener('pageshow',function(){going=false;veil.classList.remove('on','fadeout');var w=document.querySelector('.wrap');if(w)w.style.visibility='';});
 })();
 </script></body></html>
