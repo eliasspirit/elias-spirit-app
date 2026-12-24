@@ -108,8 +108,8 @@ a.lang .tag{font-size:12px;font-weight:400;color:#a99d86;letter-spacing:.12em}
 /* premium entrance: seal + signature */
 #intro{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;flex-direction:column;
  background:radial-gradient(120% 100% at 50% 44%,#111c31 0%,#080e1a 56%,#04070d 100%);
- opacity:0;animation:introLife 4.55s ease forwards;cursor:pointer}
-@keyframes introLife{0%{opacity:0}6%{opacity:1}91%{opacity:1}100%{opacity:0;visibility:hidden}}
+ opacity:0;animation:introLife 5.95s ease forwards;cursor:pointer}
+@keyframes introLife{0%{opacity:0}6%{opacity:1}93%{opacity:1}100%{opacity:0;visibility:hidden}}
 #intro.off{opacity:0!important;animation:none!important;transition:opacity .45s ease;pointer-events:none}
 #intro .halo{position:absolute;left:50%;top:44%;width:460px;height:460px;transform:translate(-50%,-50%);
  background:radial-gradient(closest-side,rgba(215,183,124,.22),rgba(215,183,124,0) 72%);opacity:0;
@@ -153,8 +153,9 @@ a.lang .tag{font-size:12px;font-weight:400;color:#a99d86;letter-spacing:.12em}
 #intro .ul{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:0;height:1px;
  background:linear-gradient(90deg,rgba(215,183,124,0),#d7b77c,rgba(215,183,124,0));animation:ulDraw .6s ease 4.02s forwards}
 @keyframes ulDraw{to{width:216px}}
-#intro .cap{margin-top:18px;font-size:9.5px;letter-spacing:.42em;color:#8d8266;opacity:0;animation:capIn .7s ease 4.12s forwards}
-@keyframes capIn{to{opacity:1}}
+#intro .cap{margin-top:20px;font-size:10.5px;letter-spacing:.3em;color:#a89a78;direction:ltr;unicode-bidi:isolate;
+ clip-path:inset(0 100% 0 0);animation:capWrite .95s cubic-bezier(.32,.06,.3,1) 4.06s forwards}
+@keyframes capWrite{to{clip-path:inset(0 0 0 0)}}
 @media (prefers-reduced-motion:reduce){#intro{display:none!important}}
 </style></head><body>
 <div class="bg"></div>
@@ -197,7 +198,7 @@ a.lang .tag{font-size:12px;font-weight:400;color:#a99d86;letter-spacing:.12em}
     <div class="shock2"></div>
   </div>
   <div class="sigbox"><div class="sig">Elias Spirit</div><div class="tip"></div><div class="ul"></div></div>
-  <div class="cap">ELIASSPIRIT.ONLINE</div>
+  <div class="cap">www.eliasspirit.online</div>
 </div>
 <div class="veil" id="veil" aria-hidden="true">
   <div class="stamp"><div class="in"><div class="ph"><img src="photo/elias.png" alt=""></div><i>ELIAS SPIRIT</i></div><div class="shock"></div></div>
@@ -300,7 +301,7 @@ a.lang .tag{font-size:12px;font-weight:400;color:#a99d86;letter-spacing:.12em}
     I.classList.add('off');
     setTimeout(function(){ if(I.parentNode) I.parentNode.removeChild(I); },560);
   }
-  setTimeout(end,4560);
+  setTimeout(end,5960);
   I.addEventListener('click',end);
   addEventListener('keydown',end);
   addEventListener('touchstart',end,{passive:true});
