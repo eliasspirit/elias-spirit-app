@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Elias Spirit</title>
+<meta name="theme-color" content="#0b1222">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Elias Spirit">
+<meta name="description" content="Elias Spirit">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:radial-gradient(130% 100% at 50% 0%,#16223c 0%,#0b1222 48%,#05080f 100%);
+ color:#f3e6c8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Kufi Arabic','Noto Sans Arabic',system-ui,sans-serif;
+ display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wrap{width:100%;max-width:520px;padding:44px 28px 34px;display:flex;flex-direction:column;align-items:center;
+ min-height:100%;justify-content:center;gap:0}
+.rings{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.rings i{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);border:1px solid rgba(215,183,124,.13);border-radius:50%}
+.brand{display:flex;align-items:center;gap:14px;letter-spacing:.42em;font-size:15px;font-weight:700;color:#e7d3a4}
+.brand .ln{width:44px;height:1px;background:linear-gradient(90deg,rgba(215,183,124,0),rgba(215,183,124,.85))}
+.brand .ln.r{background:linear-gradient(270deg,rgba(215,183,124,0),rgba(215,183,124,.85))}
+.emblem{margin-top:34px;width:132px;height:132px;border-radius:50%;border:1px solid rgba(215,183,124,.5);
+ display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px rgba(215,183,124,.05),inset 0 0 40px rgba(215,183,124,.10)}
+.emblem span{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:56px;letter-spacing:.03em;
+ background:linear-gradient(180deg,#f7e7c1,#d7b77c 58%,#b8913f);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{margin-top:30px;text-align:center;font-size:24px;font-weight:700;line-height:1.6;color:#f3e6c8;letter-spacing:.01em}
+.sub{margin-top:10px;text-align:center;font-size:15px;line-height:1.8;color:#a99d86}
+.btns{margin-top:32px;width:100%;display:flex;flex-direction:column;gap:13px}
+a.lang{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;
+ padding:17px 22px;border-radius:16px;border:1px solid rgba(215,183,124,.42);
+ background:linear-gradient(180deg,rgba(215,183,124,.12),rgba(215,183,124,.03));
+ color:#f6e8c8;font-size:18px;font-weight:700;transition:border-color .2s,transform .12s}
+a.lang:active{transform:scale(.985);border-color:rgba(215,183,124,.9)}
+a.lang .ar{font-size:13px;font-weight:400;color:#a99d86;letter-spacing:.06em}
+.install{margin-top:24px;padding:15px 30px;border-radius:999px;border:1px solid rgba(215,183,124,.75);
+ background:linear-gradient(180deg,rgba(215,183,124,.22),rgba(215,183,124,.05));
+ color:#f6e8c8;font-family:inherit;font-size:16px;font-weight:700;display:none;cursor:pointer}
+.foot{margin-top:auto;padding-top:34px;font-size:12px;letter-spacing:.24em;color:#7d735f}
+</style></head><body>
+<div class="rings" aria-hidden="true"><i style="width:320px;height:320px;opacity:.5"></i><i style="width:520px;height:520px;opacity:.35"></i><i style="width:760px;height:760px;opacity:.2"></i></div>
+<div class="wrap">
+  <div class="brand"><span class="ln"></span><span>ELIAS SPIRIT</span><span class="ln r"></span></div>
+  <div class="emblem"><span>ES</span></div>
+  <h1 id="title">اختر لغتك</h1>
+  <div class="sub" id="sub">تابع إلى الموقع باللغة التي تريدها</div>
+  <div class="btns">
+    <a class="lang" href="https://eliasspirit.online/"><span>العربية</span><span class="ar">AR</span></a>
+    <a class="lang" href="https://eliasspirit.online/de/"><span>Deutsch</span><span class="ar">DE</span></a>
+    <a class="lang" href="https://eliasspirit.online/en/"><span>English</span><span class="ar">EN</span></a>
+  </div>
+  <button class="install" id="install">ثبّت التطبيق</button>
+  <div class="foot">ELIASSPIRIT.ONLINE</div>
+</div>
+<script>
+(function(){
+  var T={
+    ar:{t:'اختر لغتك',s:'تابع إلى الموقع باللغة التي تريدها',i:'ثبّت التطبيق',d:'rtl'},
+    de:{t:'Wählen Sie Ihre Sprache',s:'Weiter zur Website in Ihrer Sprache',i:'App installieren',d:'ltr'},
+    en:{t:'Choose your language',s:'Continue to the website in your language',i:'Install the app',d:'ltr'}
+  };
+  var l=(navigator.language||'ar').toLowerCase(), k=l.indexOf('de')===0?'de':(l.indexOf('en')===0?'en':'ar');
+  var c=T[k];
+  document.documentElement.lang=k; document.documentElement.dir=c.d;
+  document.getElementById('title').textContent=c.t;
+  document.getElementById('sub').textContent=c.s;
+  var btn=document.getElementById('install'); btn.textContent=c.i;
+  var deferred=null; var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(!standalone)btn.style.display='inline-flex';});
+  btn.addEventListener('click',function(){ if(deferred){deferred.prompt();deferred=null;btn.style.display='none';} });
+  window.addEventListener('appinstalled',function(){btn.style.display='none';});
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+})();
+</script></body></html>
