@@ -23,7 +23,9 @@ body{background:#05080f;color:#f3e6c8;
  animation:breathe 9s ease-in-out infinite}
 @keyframes breathe{0%,100%{opacity:.65;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.08)}}
 .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;
- justify-content:center;padding:36px 26px 26px;text-align:center}
+ justify-content:center;justify-content:safe center;overflow-y:auto;overscroll-behavior:contain;
+ padding:36px 26px 26px;text-align:center;scrollbar-width:none}
+.wrap::-webkit-scrollbar{width:0;height:0}
 .brand{display:flex;align-items:center;gap:13px;letter-spacing:.42em;font-size:14px;font-weight:700;color:#e7d3a4}
 .brand .ln{width:40px;height:1px;background:linear-gradient(90deg,rgba(215,183,124,0),rgba(215,183,124,.85))}
 .brand .ln.r{background:linear-gradient(270deg,rgba(215,183,124,0),rgba(215,183,124,.85))}
@@ -46,8 +48,24 @@ a.lang:before{content:'';position:absolute;top:0;left:-60%;width:45%;height:100%
 @keyframes sweep{0%,72%{left:-60%}88%,100%{left:120%}}
 a.lang:active{transform:scale(.985);border-color:rgba(215,183,124,.95)}
 a.lang .tag{font-size:12px;font-weight:400;color:#a99d86;letter-spacing:.12em}
-.install{margin-top:22px;padding:13px 26px;border-radius:999px;border:1px solid rgba(215,183,124,.6);
- background:rgba(215,183,124,.08);color:#f6e8c8;font-family:inherit;font-size:14.5px;font-weight:700;display:none;cursor:pointer}
+.install{margin:14px auto 0;padding:13px 26px;border-radius:999px;border:1px solid rgba(215,183,124,.6);
+ background:rgba(215,183,124,.12);color:#f6e8c8;font-family:inherit;font-size:14.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s,border-color .25s,transform .12s}
+.install:active{transform:scale(.985);border-color:rgba(215,183,124,.95)}
+.dl{margin-top:24px;width:100%;max-width:370px;padding:18px 18px 15px;border-radius:16px;
+ border:1px solid rgba(215,183,124,.26);background:linear-gradient(180deg,rgba(215,183,124,.1),rgba(215,183,124,.02));text-align:center}
+.dl-h{font-size:16px;font-weight:700;color:#f6e8c8}
+.dl-p{margin-top:6px;font-size:12.5px;line-height:1.75;color:#b9ae97}
+.steps{margin-top:15px;padding-top:13px;border-top:1px solid rgba(215,183,124,.18);text-align:start;border-radius:10px;transition:box-shadow .4s}
+.steps.hl{box-shadow:0 0 0 2px rgba(215,183,124,.55)}
+.st-h{font-size:11px;letter-spacing:.16em;color:#a99d86;margin-bottom:9px}
+.st-r{display:flex;gap:8px;font-size:12px;line-height:1.7;color:#c9bfa9;margin-top:7px}
+.st-r b{color:#e8d6ab;font-weight:700;white-space:nowrap}
+@media (max-height:900px){.emblem{width:112px;height:112px;margin-top:22px}.emblem span{font-size:48px}
+ h1{margin-top:20px;font-size:23px}.sub{font-size:13.5px}.btns{margin-top:22px;gap:10px}a.lang{padding:14px 18px;font-size:16.5px}
+ .dl{margin-top:18px;padding:16px 16px 13px}.dl-h{font-size:15px}.dl-p{font-size:12px}.steps{margin-top:12px;padding-top:11px}}
+@media (max-height:760px){.emblem{width:96px;height:96px;margin-top:16px}.emblem span{font-size:41px}
+ .brand{font-size:12px}h1{margin-top:16px;font-size:21px}.sub{font-size:13px}.btns{margin-top:16px;gap:9px}
+ a.lang{padding:12px 16px;font-size:16px}.dl{margin-top:14px}.foot{padding-top:18px}}
 .foot{margin-top:auto;padding-top:26px;font-size:11px;letter-spacing:.26em;color:#6f6653}
 /* veil / signature */
 .veil{position:absolute;inset:0;z-index:9;background-color:#05080f;display:none;align-items:center;justify-content:center;flex-direction:column;
@@ -98,7 +116,16 @@ a.lang .tag{font-size:12px;font-weight:400;color:#a99d86;letter-spacing:.12em}
     <a class="lang" href="https://eliasspirit.online/de/"><span>Deutsch</span><span class="tag">DE</span></a>
     <a class="lang" href="https://eliasspirit.online/en/"><span>English</span><span class="tag">EN</span></a>
   </div>
-  <button class="install" id="install">ثبّت التطبيق</button>
+  <div class="dl">
+    <div class="dl-h" id="dlh">نزّل التطبيق على تلفونك</div>
+    <div class="dl-p" id="dlp">تطبيق إلياس سبيريت مجاني بالكامل، بينزل على شاشة تلفونك ويفتح متل أي تطبيق.</div>
+    <button class="install" id="install">نزّل التطبيق</button>
+    <div class="steps" id="steps">
+      <div class="st-h" id="sth">كيف بتنزّلو</div>
+      <div class="st-r"><b id="sta1">أندرويد</b><span id="sta2">من كروم اضغط الثلاث نقاط فوق، بعدين اختار تنزيل التطبيق أو إضافة إلى الشاشة الرئيسية.</span></div>
+      <div class="st-r"><b id="sti1">آيفون</b><span id="sti2">من سفاري اضغط زر المشاركة تحت، بعدين اختار إضافة إلى الشاشة الرئيسية.</span></div>
+    </div>
+  </div>
   <div class="foot">ELIASSPIRIT.ONLINE</div>
 </div>
 <div class="veil" id="veil" aria-hidden="true">
@@ -109,19 +136,41 @@ a.lang .tag{font-size:12px;font-weight:400;color:#a99d86;letter-spacing:.12em}
 <script>
 (function(){
   var T={
-    ar:{t:'اختر لغتك',s:'تابع إلى الموقع باللغة التي تريدها',i:'ثبّت التطبيق',d:'rtl',q:' headings'},
-    de:{t:'Wählen Sie Ihre Sprache',s:'Weiter zur Website in Ihrer Sprache',i:'App installieren',d:'ltr'},
-    en:{t:'Choose your language',s:'Continue to the website in your language',i:'Install the app',d:'ltr'}
+    ar:{t:'اختر لغتك',s:'تابع إلى الموقع باللغة التي تريدها',d:'rtl',
+      dlh:'نزّل التطبيق على تلفونك',
+      dlp:'تطبيق إلياس سبيريت مجاني بالكامل، بينزل على شاشة تلفونك ويفتح متل أي تطبيق، بلا متجر وبلا دفع.',
+      i:'نزّل التطبيق', sth:'كيف بتنزّلو',
+      a1:'أندرويد', a2:'من كروم اضغط الثلاث نقاط فوق، بعدين اختار تنزيل التطبيق أو إضافة إلى الشاشة الرئيسية.',
+      i1:'آيفون', i2:'من سفاري اضغط زر المشاركة تحت، بعدين اختار إضافة إلى الشاشة الرئيسية.'},
+    de:{t:'Wählen Sie Ihre Sprache',s:'Weiter zur Website in Ihrer Sprache',d:'ltr',
+      dlh:'App aufs Handy laden',
+      dlp:'Die Elias-Spirit-App ist komplett kostenlos. Sie kommt auf deinen Startbildschirm und öffnet wie eine normale App, ohne Store und ohne Bezahlung.',
+      i:'App herunterladen', sth:'So lädst du sie',
+      a1:'Android', a2:'In Chrome oben die drei Punkte antippen, dann App installieren oder Zum Startbildschirm hinzufügen.',
+      i1:'iPhone', i2:'In Safari unten auf Teilen tippen, dann Zum Startbildschirm hinzufügen.'},
+    en:{t:'Choose your language',s:'Continue to the website in your language',d:'ltr',
+      dlh:'Get the app on your phone',
+      dlp:'The Elias Spirit app is completely free. It lands on your home screen and opens like any other app, with no store and no payment.',
+      i:'Download the app', sth:'How to install it',
+      a1:'Android', a2:'In Chrome tap the three dots at the top, then Install app or Add to Home screen.',
+      i1:'iPhone', i2:'In Safari tap Share at the bottom, then Add to Home Screen.'}
   };
   var l=(navigator.language||'ar').toLowerCase(), k=l.indexOf('de')===0?'de':(l.indexOf('en')===0?'en':'ar');
   var c=T[k];
   document.documentElement.lang=k; document.documentElement.dir=c.d;
   document.getElementById('title').textContent=c.t;
   document.getElementById('sub').textContent=c.s;
+  function set(id,txt){var el=document.getElementById(id); if(el) el.textContent=txt;}
+  set('dlh',c.dlh); set('dlp',c.dlp); set('sth',c.sth);
+  set('sta1',c.a1); set('sta2',c.a2); set('sti1',c.i1); set('sti2',c.i2);
   var btn=document.getElementById('install'); btn.textContent=c.i;
   var deferred=null, standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-  addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(!standalone)btn.style.display='inline-flex';});
-  btn.addEventListener('click',function(){if(deferred){deferred.prompt();deferred=null;btn.style.display='none';}});
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
+  btn.addEventListener('click',function(){
+    if(deferred){deferred.prompt();deferred=null;return;}
+    var st=document.getElementById('steps');
+    if(st){st.classList.add('hl'); setTimeout(function(){st.classList.remove('hl');},1800); st.scrollIntoView({block:'nearest',behavior:'smooth'});}
+  });
   addEventListener('appinstalled',function(){btn.style.display='none';});
   if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 
