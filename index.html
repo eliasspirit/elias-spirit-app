@@ -53,7 +53,6 @@ a.lang .tag{font-size:12px;font-weight:400;color:#a99d86;letter-spacing:.12em}
 .install{margin:14px auto 0;padding:13px 26px;border-radius:999px;border:1px solid rgba(215,183,124,.6);
  background:rgba(215,183,124,.12);color:#f6e8c8;font-family:inherit;font-size:14.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s,border-color .25s,transform .12s}
 .install:active{transform:scale(.985);border-color:rgba(215,183,124,.95)}
-a.install{text-decoration:none}
 .dl{margin-top:24px;width:100%;max-width:370px;padding:18px 18px 15px;border-radius:16px;
  border:1px solid rgba(215,183,124,.26);background:linear-gradient(180deg,rgba(215,183,124,.1),rgba(215,183,124,.02));text-align:center}
 .dl-langs{display:flex;justify-content:center;gap:7px;margin-bottom:12px;flex-wrap:wrap}
@@ -228,8 +227,8 @@ body.ready .foot{animation-delay:.42s}
     <div class="dl-langs" role="group" aria-label="Sprache / Language / اللغة"><button type="button" data-esl="ar">العربية</button><button type="button" data-esl="de">Deutsch</button><button type="button" data-esl="en">English</button></div>
     <div class="dl-h" id="dlh">نزّل التطبيق على تلفونك</div>
     <div class="dl-p" id="dlp">تطبيق إلياس سبيريت مجاني بالكامل، بينزل على شاشة تلفونك ويفتح متل أي تطبيق.</div>
-    <a class="install" id="install" href="Elias-Spirit.apk" download="Elias-Spirit.apk" rel="noopener">نزّل التطبيق</a>
-    <div class="steps" id="steps" style="display:none">
+    <button class="install" id="install">نزّل التطبيق</button>
+    <div class="steps" id="steps">
       <div class="st-h" id="sth">كيف بتنزّلو</div>
       <div class="st-r"><b id="sta1">أندرويد</b><span id="sta2">من كروم اضغط الثلاث نقاط فوق، بعدين اختار تنزيل التطبيق أو إضافة إلى الشاشة الرئيسية.</span></div>
       <div class="st-r"><b id="sti1">آيفون</b><span id="sti2">من سفاري اضغط زر المشاركة تحت، بعدين اختار إضافة إلى الشاشة الرئيسية.</span></div>
@@ -316,6 +315,13 @@ body.ready .foot{animation-delay:.42s}
     document.getElementById('sub').textContent=w2[1];
   }else{
     if(btn) btn.textContent=c.i;
+    var deferred=null;
+    addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
+    if(btn) btn.addEventListener('click',function(){
+      if(deferred){deferred.prompt();deferred=null;return;}
+      var st=document.getElementById('steps');
+      if(st){st.classList.add('hl'); setTimeout(function(){st.classList.remove('hl');},1800); st.scrollIntoView({block:'nearest',behavior:'smooth'});}
+    });
     addEventListener('appinstalled',function(){if(btn)btn.style.display='none';});
   }
   if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
