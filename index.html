@@ -385,22 +385,19 @@ body.ready .foot{animation-delay:.42s}
       dlp:'تطبيق إلياس سبيريت مجاني بالكامل، بينزل على شاشة تلفونك ويفتح متل أي تطبيق، بلا متجر وبلا دفع.',
       i:'نزّل التطبيق', sth:'كيف بتنزّلو',
       a1:'أندرويد', a2:'من كروم اضغط الثلاث نقاط فوق، بعدين اختار تنزيل التطبيق أو إضافة إلى الشاشة الرئيسية.',
-      i1:'آيفون', i2:'من سفاري اضغط زر المشاركة تحت، بعدين اختار إضافة إلى الشاشة الرئيسية.',
-      an:'اضغط على زر التنزيل وبينزل التطبيق على تلفونك لحاله.'},
+      i1:'آيفون', i2:'من سفاري اضغط زر المشاركة تحت، بعدين اختار إضافة إلى الشاشة الرئيسية.',},
     de:{d:'ltr',t:'Wählen Sie Ihre Sprache',s:'Weiter zur Website in Ihrer Sprache',
       dlh:'App aufs Handy laden',
       dlp:'Die Elias-Spirit-App ist komplett kostenlos. Sie kommt auf deinen Startbildschirm und öffnet wie eine normale App, ohne Store und ohne Bezahlung.',
       i:'App herunterladen', sth:'So lädst du sie',
       a1:'Android', a2:'In Chrome oben die drei Punkte antippen, dann App installieren oder Zum Startbildschirm hinzufügen.',
-      i1:'iPhone', i2:'In Safari unten auf Teilen tippen, dann Zum Startbildschirm hinzufügen.',
-      an:'Tippe auf App herunterladen, der Rest geht von selbst.'},
+      i1:'iPhone', i2:'In Safari unten auf Teilen tippen, dann Zum Startbildschirm hinzufügen.',},
     en:{d:'ltr',t:'Choose your language',s:'Continue to the website in your language',
       dlh:'Get the app on your phone',
       dlp:'The Elias Spirit app is completely free. It lands on your home screen and opens like any other app, with no store and no payment.',
       i:'Download the app', sth:'How to install it',
       a1:'Android', a2:'In Chrome tap the three dots at the top, then Install app or Add to Home screen.',
-      i1:'iPhone', i2:'In Safari tap Share at the bottom, then Add to Home Screen.',
-      an:'Tap Download the app and it installs by itself.'}
+      i1:'iPhone', i2:'In Safari tap Share at the bottom, then Add to Home Screen.',}
   };
   function set(id,txt){var el=document.getElementById(id); if(el) el.textContent=txt;}
   function paint(k){
@@ -414,9 +411,10 @@ body.ready .foot{animation-delay:.42s}
     var and=/Android/i.test(ua);
     function row(id,show){var r=document.getElementById(id); if(r) r.style.display=show?'':'none';}
     var lbl=document.getElementById('sta1');
-    if(and){ row('strA',true); row('strI',false); if(lbl) lbl.style.display='none'; set('sta2',c.an); }
-    else if(ios){ row('strA',false); row('strI',true); }
-    else { row('strA',true); row('strI',true); }
+    var stp=document.getElementById('steps');
+    if(and){ if(stp) stp.style.display='none'; }
+    else if(ios){ if(stp) stp.style.display=''; row('strA',false); row('strI',true); if(lbl) lbl.style.display=''; }
+    else { if(stp) stp.style.display=''; row('strA',true); row('strI',true); if(lbl) lbl.style.display=''; }
     var b=document.getElementById('install'); if(b) b.textContent=c.i;
     var cs=document.querySelectorAll('[data-esl]');
     for(var i=0;i<cs.length;i++){ if(cs[i].getAttribute('data-esl')===k) cs[i].classList.add('on'); else cs[i].classList.remove('on'); }
