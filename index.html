@@ -230,8 +230,8 @@ body.ready .foot{animation-delay:.42s}
     <button class="install" id="install">نزّل التطبيق</button>
     <div class="steps" id="steps">
       <div class="st-h" id="sth">كيف بتنزّلو</div>
-      <div class="st-r"><b id="sta1">أندرويد</b><span id="sta2">من كروم اضغط الثلاث نقاط فوق، بعدين اختار تنزيل التطبيق أو إضافة إلى الشاشة الرئيسية.</span></div>
-      <div class="st-r"><b id="sti1">آيفون</b><span id="sti2">من سفاري اضغط زر المشاركة تحت، بعدين اختار إضافة إلى الشاشة الرئيسية.</span></div>
+      <div class="st-r" id="strA"><b id="sta1">أندرويد</b><span id="sta2">من كروم اضغط الثلاث نقاط فوق، بعدين اختار تنزيل التطبيق أو إضافة إلى الشاشة الرئيسية.</span></div>
+      <div class="st-r" id="strI"><b id="sti1">آيفون</b><span id="sti2">من سفاري اضغط زر المشاركة تحت، بعدين اختار إضافة إلى الشاشة الرئيسية.</span></div>
     </div>
   </div>
   <div class="foot">ELIASSPIRIT.ONLINE</div>
@@ -281,19 +281,19 @@ body.ready .foot{animation-delay:.42s}
       dlp:'تطبيق إلياس سبيريت مجاني بالكامل، بينزل على شاشة تلفونك ويفتح متل أي تطبيق، بلا متجر وبلا دفع.',
       i:'نزّل التطبيق', sth:'كيف بتنزّلو',
       a1:'أندرويد', a2:'من كروم اضغط الثلاث نقاط فوق، بعدين اختار تنزيل التطبيق أو إضافة إلى الشاشة الرئيسية.',
-      i1:'آيفون', i2:'من سفاري اضغط زر المشاركة تحت، بعدين اختار إضافة إلى الشاشة الرئيسية.'},
+      i1:'آيفون', i2:'من سفاري اضغط زر المشاركة تحت، بعدين اختار إضافة إلى الشاشة الرئيسية.',},
     de:{t:'Wählen Sie Ihre Sprache',s:'Weiter zur Website in Ihrer Sprache',d:'ltr',
       dlh:'App aufs Handy laden',
       dlp:'Die Elias-Spirit-App ist komplett kostenlos. Sie kommt auf deinen Startbildschirm und öffnet wie eine normale App, ohne Store und ohne Bezahlung.',
       i:'App herunterladen', sth:'So lädst du sie',
       a1:'Android', a2:'In Chrome oben die drei Punkte antippen, dann App installieren oder Zum Startbildschirm hinzufügen.',
-      i1:'iPhone', i2:'In Safari unten auf Teilen tippen, dann Zum Startbildschirm hinzufügen.'},
+      i1:'iPhone', i2:'In Safari unten auf Teilen tippen, dann Zum Startbildschirm hinzufügen.',},
     en:{t:'Choose your language',s:'Continue to the website in your language',d:'ltr',
       dlh:'Get the app on your phone',
       dlp:'The Elias Spirit app is completely free. It lands on your home screen and opens like any other app, with no store and no payment.',
       i:'Download the app', sth:'How to install it',
       a1:'Android', a2:'In Chrome tap the three dots at the top, then Install app or Add to Home screen.',
-      i1:'iPhone', i2:'In Safari tap Share at the bottom, then Add to Home Screen.'}
+      i1:'iPhone', i2:'In Safari tap Share at the bottom, then Add to Home Screen.',}
   };
   var l=(navigator.language||'ar').toLowerCase(), k=l.indexOf('de')===0?'de':(l.indexOf('en')===0?'en':'ar');
   var c=T[k];
@@ -385,19 +385,22 @@ body.ready .foot{animation-delay:.42s}
       dlp:'تطبيق إلياس سبيريت مجاني بالكامل، بينزل على شاشة تلفونك ويفتح متل أي تطبيق، بلا متجر وبلا دفع.',
       i:'نزّل التطبيق', sth:'كيف بتنزّلو',
       a1:'أندرويد', a2:'من كروم اضغط الثلاث نقاط فوق، بعدين اختار تنزيل التطبيق أو إضافة إلى الشاشة الرئيسية.',
-      i1:'آيفون', i2:'من سفاري اضغط زر المشاركة تحت، بعدين اختار إضافة إلى الشاشة الرئيسية.'},
+      i1:'آيفون', i2:'من سفاري اضغط زر المشاركة تحت، بعدين اختار إضافة إلى الشاشة الرئيسية.',
+      an:'اضغط على زر التنزيل وبينزل التطبيق على تلفونك لحاله.'},
     de:{d:'ltr',t:'Wählen Sie Ihre Sprache',s:'Weiter zur Website in Ihrer Sprache',
       dlh:'App aufs Handy laden',
       dlp:'Die Elias-Spirit-App ist komplett kostenlos. Sie kommt auf deinen Startbildschirm und öffnet wie eine normale App, ohne Store und ohne Bezahlung.',
       i:'App herunterladen', sth:'So lädst du sie',
       a1:'Android', a2:'In Chrome oben die drei Punkte antippen, dann App installieren oder Zum Startbildschirm hinzufügen.',
-      i1:'iPhone', i2:'In Safari unten auf Teilen tippen, dann Zum Startbildschirm hinzufügen.'},
+      i1:'iPhone', i2:'In Safari unten auf Teilen tippen, dann Zum Startbildschirm hinzufügen.',
+      an:'Tippe auf App herunterladen, der Rest geht von selbst.'},
     en:{d:'ltr',t:'Choose your language',s:'Continue to the website in your language',
       dlh:'Get the app on your phone',
       dlp:'The Elias Spirit app is completely free. It lands on your home screen and opens like any other app, with no store and no payment.',
       i:'Download the app', sth:'How to install it',
       a1:'Android', a2:'In Chrome tap the three dots at the top, then Install app or Add to Home screen.',
-      i1:'iPhone', i2:'In Safari tap Share at the bottom, then Add to Home Screen.'}
+      i1:'iPhone', i2:'In Safari tap Share at the bottom, then Add to Home Screen.',
+      an:'Tap Download the app and it installs by itself.'}
   };
   function set(id,txt){var el=document.getElementById(id); if(el) el.textContent=txt;}
   function paint(k){
@@ -406,6 +409,14 @@ body.ready .foot{animation-delay:.42s}
     if(document.querySelector('.dl')){set('title',c.t); set('sub',c.s);}
     set('dlh',c.dlh); set('dlp',c.dlp); set('sth',c.sth);
     set('sta1',c.a1); set('sta2',c.a2); set('sti1',c.i1); set('sti2',c.i2);
+    var ua=navigator.userAgent||'';
+    var ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    var and=/Android/i.test(ua);
+    function row(id,show){var r=document.getElementById(id); if(r) r.style.display=show?'':'none';}
+    var lbl=document.getElementById('sta1');
+    if(and){ row('strA',true); row('strI',false); if(lbl) lbl.style.display='none'; set('sta2',c.an); }
+    else if(ios){ row('strA',false); row('strI',true); }
+    else { row('strA',true); row('strI',true); }
     var b=document.getElementById('install'); if(b) b.textContent=c.i;
     var cs=document.querySelectorAll('[data-esl]');
     for(var i=0;i<cs.length;i++){ if(cs[i].getAttribute('data-esl')===k) cs[i].classList.add('on'); else cs[i].classList.remove('on'); }
