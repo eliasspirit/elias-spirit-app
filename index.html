@@ -403,7 +403,7 @@ body.ready .foot{animation-delay:.42s}
   function paint(k){
     var c=T2[k]; if(!c) return;
     document.documentElement.lang=k; document.documentElement.dir=c.d;
-    set('title',c.t); set('sub',c.s);
+    if(document.querySelector('.dl')){set('title',c.t); set('sub',c.s);}
     set('dlh',c.dlh); set('dlp',c.dlp); set('sth',c.sth);
     set('sta1',c.a1); set('sta2',c.a2); set('sti1',c.i1); set('sti2',c.i2);
     var b=document.getElementById('install'); if(b) b.textContent=c.i;
