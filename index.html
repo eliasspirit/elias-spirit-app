@@ -55,6 +55,11 @@ a.lang .tag{font-size:12px;font-weight:400;color:#a99d86;letter-spacing:.12em}
 .install:active{transform:scale(.985);border-color:rgba(215,183,124,.95)}
 .dl{margin-top:24px;width:100%;max-width:370px;padding:18px 18px 15px;border-radius:16px;
  border:1px solid rgba(215,183,124,.26);background:linear-gradient(180deg,rgba(215,183,124,.1),rgba(215,183,124,.02));text-align:center}
+.dl-langs{display:flex;justify-content:center;gap:7px;margin-bottom:12px;flex-wrap:wrap}
+.dl-langs button{font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#b4a892;background:rgba(215,183,124,.06);border:1px solid rgba(215,183,124,.28);border-radius:999px;padding:5px 11px;cursor:pointer;transition:color .22s,background .22s,border-color .22s,transform .12s}
+.dl-langs button.on{color:#0b1220;background:linear-gradient(180deg,#f2e0ba,#d7b77c);border-color:rgba(215,183,124,.9)}
+.dl-langs button:active{transform:scale(.97)}
+@media (max-height:760px){.dl-langs button{font-size:10.5px;padding:4px 9px}}
 .dl-h{font-size:16px;font-weight:700;color:#f6e8c8}
 .dl-p{margin-top:6px;font-size:12.5px;line-height:1.75;color:#b9ae97}
 .steps{margin-top:15px;padding-top:13px;border-top:1px solid rgba(215,183,124,.18);text-align:start;border-radius:10px;transition:box-shadow .4s}
@@ -219,6 +224,7 @@ body.ready .foot{animation-delay:.42s}
     <a class="lang" href="https://eliasspirit.online/en/"><span>English</span><span class="tag">EN</span></a>
   </div>
   <div class="dl">
+    <div class="dl-langs" role="group" aria-label="Sprache / Language / اللغة"><button type="button" data-esl="ar">العربية</button><button type="button" data-esl="de">Deutsch</button><button type="button" data-esl="en">English</button></div>
     <div class="dl-h" id="dlh">نزّل التطبيق على تلفونك</div>
     <div class="dl-p" id="dlp">تطبيق إلياس سبيريت مجاني بالكامل، بينزل على شاشة تلفونك ويفتح متل أي تطبيق.</div>
     <button class="install" id="install">نزّل التطبيق</button>
@@ -368,6 +374,55 @@ body.ready .foot{animation-delay:.42s}
   I.addEventListener('click',end);
   addEventListener('keydown',end);
   addEventListener('touchstart',end,{passive:true});
+})();
+</script>
+
+<script>
+(function(){
+  var T2={
+    ar:{d:'rtl',t:'اختر لغتك',s:'تابع إلى الموقع باللغة التي تريدها',
+      dlh:'نزّل التطبيق على تلفونك',
+      dlp:'تطبيق إلياس سبيريت مجاني بالكامل، بينزل على شاشة تلفونك ويفتح متل أي تطبيق، بلا متجر وبلا دفع.',
+      i:'نزّل التطبيق', sth:'كيف بتنزّلو',
+      a1:'أندرويد', a2:'من كروم اضغط الثلاث نقاط فوق، بعدين اختار تنزيل التطبيق أو إضافة إلى الشاشة الرئيسية.',
+      i1:'آيفون', i2:'من سفاري اضغط زر المشاركة تحت، بعدين اختار إضافة إلى الشاشة الرئيسية.'},
+    de:{d:'ltr',t:'Wählen Sie Ihre Sprache',s:'Weiter zur Website in Ihrer Sprache',
+      dlh:'App aufs Handy laden',
+      dlp:'Die Elias-Spirit-App ist komplett kostenlos. Sie kommt auf deinen Startbildschirm und öffnet wie eine normale App, ohne Store und ohne Bezahlung.',
+      i:'App herunterladen', sth:'So lädst du sie',
+      a1:'Android', a2:'In Chrome oben die drei Punkte antippen, dann App installieren oder Zum Startbildschirm hinzufügen.',
+      i1:'iPhone', i2:'In Safari unten auf Teilen tippen, dann Zum Startbildschirm hinzufügen.'},
+    en:{d:'ltr',t:'Choose your language',s:'Continue to the website in your language',
+      dlh:'Get the app on your phone',
+      dlp:'The Elias Spirit app is completely free. It lands on your home screen and opens like any other app, with no store and no payment.',
+      i:'Download the app', sth:'How to install it',
+      a1:'Android', a2:'In Chrome tap the three dots at the top, then Install app or Add to Home screen.',
+      i1:'iPhone', i2:'In Safari tap Share at the bottom, then Add to Home Screen.'}
+  };
+  function set(id,txt){var el=document.getElementById(id); if(el) el.textContent=txt;}
+  function paint(k){
+    var c=T2[k]; if(!c) return;
+    document.documentElement.lang=k; document.documentElement.dir=c.d;
+    set('title',c.t); set('sub',c.s);
+    set('dlh',c.dlh); set('dlp',c.dlp); set('sth',c.sth);
+    set('sta1',c.a1); set('sta2',c.a2); set('sti1',c.i1); set('sti2',c.i2);
+    var b=document.getElementById('install'); if(b) b.textContent=c.i;
+    var cs=document.querySelectorAll('[data-esl]');
+    for(var i=0;i<cs.length;i++){ if(cs[i].getAttribute('data-esl')===k) cs[i].classList.add('on'); else cs[i].classList.remove('on'); }
+    try{localStorage.setItem('es_app_lang',k);}catch(e){}
+  }
+  var start='';
+  try{ var m=location.search.match(/[?&]lang=(ar|de|en)(?:[^a-z]|$)/i); if(m) start=m[1].toLowerCase(); }catch(e){}
+  if(!start){ try{ var st=localStorage.getItem('es_app_lang'); if(st==='ar'||st==='de'||st==='en') start=st; }catch(e){} }
+  var cur=document.documentElement.lang||'ar';
+  if(start){ paint(start); } else { paint(cur); }
+  var bs=document.querySelectorAll('[data-esl]');
+  for(var j=0;j<bs.length;j++){
+    bs[j].addEventListener('click',function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      paint(this.getAttribute('data-esl'));
+    });
+  }
 })();
 </script>
 </body></html>
